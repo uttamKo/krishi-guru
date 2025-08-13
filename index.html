@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Guru - Revolutionary AgriTech EdTech Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide:nth-child(1) { animation-delay: 0.1s; }
+        .slide:nth-child(2) { animation-delay: 0.2s; }
+        .slide:nth-child(3) { animation-delay: 0.3s; }
+        .slide:nth-child(4) { animation-delay: 0.4s; }
+        .slide:nth-child(5) { animation-delay: 0.5s; }
+        .slide:nth-child(6) { animation-delay: 0.6s; }
+        .slide:nth-child(7) { animation-delay: 0.7s; }
+        .slide:nth-child(8) { animation-delay: 0.8s; }
+
+        .slide-title {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .hero-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-50px) translateY(-50px); }
+        }
+
+        .hero-slide .slide-title {
+            color: white;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-tagline {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .problem-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .user-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .user-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .innovation-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .innovation-box::before {
+            content: '💡';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+            opacity: 0.3;
+        }
+
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .roadmap-item {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: #333;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .roadmap-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .roadmap-item h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .content-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .cta-button {
+            background: white;
+            color: #4CAF50;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+                margin: 20px 0;
+            }
+            
+            .slide-title {
+                font-size: 2em;
+            }
+            
+            .hero-slide .slide-title {
+                font-size: 2.5em;
+            }
+            
+            .problem-grid, .users-grid, .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+
+        <div class="slide hero-slide">
+            <h1 class="slide-title"> Krishi Guru</h1>
+            <p class="hero-tagline">AI-Powered Agricultural Mentorship Platform for Nepal</p>
+            <p class="content-text">Bridging the gap between traditional farming and modern agricultural science through technology and community-driven learning</p>
+        </div>
+
+
+        <div class="slide">
+            <h2 class="slide-title"> The Problem</h2>
+            <p class="content-text">Nepal's agricultural sector faces a critical knowledge gap that directly impacts food security and rural prosperity.</p>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3> Low Productivity</h3>
+                    <p>Traditional methods yield 30-40% less than scientific approaches. Farmers struggle with crop diseases, pest management, and soil health.</p>
+                </div>
+                <div class="problem-card">
+                    <h3> Climate Impact</h3>
+                    <p>Changing weather patterns make traditional knowledge unreliable. Farmers need real-time, localized guidance for adaptation.</p>
+                </div>
+                <div class="problem-card">
+                    <h3> Market Disconnect</h3>
+                    <p>Farmers lack access to fair pricing and market information, leading to exploitation by middlemen and poor income.</p>
+                </div>
+                <div class="problem-card">
+                    <h3> Knowledge Isolation</h3>
+                    <p>Experienced farmers' wisdom remains localized while young farmers lack access to modern agricultural education.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="slide">
+            <h2 class="slide-title"> Target Users</h2>
+            <div class="users-grid">
+                <div class="user-card">
+                    <h3> Primary Users</h3>
+                    <p><strong>Young Farmers (18-35 years)</strong><br>
+                    Tech-savvy farmers with smartphone access seeking modern agricultural knowledge and community support.</p>
+                </div>
+                <div class="user-card">
+                    <h3>Secondary Users</h3>
+                    <p><strong>Extension Workers & Cooperatives</strong><br>
+                    Agricultural professionals who can leverage the platform for wider outreach and impact.</p>
+                </div>
+                <div class="user-card">
+                    <h3> Tertiary Users</h3>
+                    <p><strong>Students & Researchers</strong><br>
+                    Agricultural students and researchers contributing to and benefiting from the knowledge ecosystem.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="slide">
+            <h2 class="slide-title"> Why This Matters</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">65%</div>
+                    <p>of Nepal's population depends on agriculture</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25%</div>
+                    <p>GDP contribution from agriculture (should be higher)</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40%</div>
+                    <p>potential yield increase with modern practices</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2.5M</div>
+                    <p>farming households in Nepal</p>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p> <strong>Critical Impact:</strong> Poor agricultural productivity directly affects food security, rural poverty, and Nepal's economic development. With climate change disrupting traditional patterns, farmers need immediate access to scientific, localized guidance.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2 class="slide-title">Krishi Guru Solution</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3> AI Crop Diagnosis</h3>
+                    <p>Instant disease and pest identification using smartphone cameras with localized treatment recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Smart Weather Integration</h3>
+                    <p>Real-time weather-based farming advice tailored to specific crops and locations across Nepal.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Peer Learning Network</h3>
+                    <p>Connect farmers across regions for knowledge sharing, mentorship, and collaborative problem-solving.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Market Intelligence</h3>
+                    <p>Real-time crop prices, demand forecasts, and direct buyer connections for better income.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>नेपाली भाषा (Nepali Language)</h3>
+                    <p>Complete interface in Nepali with voice-to-text support, local dialects, and audio guidance for all literacy levels.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Offline Capability</h3>
+                    <p>Core features work without internet, syncing when connection is available.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="slide">
+            <h2 class="slide-title"> Unique Innovation</h2>
+            <div class="innovation-box">
+                <h3> "Digital Baari" Virtual Farming</h3>
+                <p>Revolutionary virtual farming simulations where users can practice new techniques risk-free before implementing them in real fields. Combined with AR overlays for field management guidance.</p>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3> Risk-Free Learning</h3>
+                    <p>Test new crop varieties, fertilizer schedules, and farming techniques in virtual environment before real implementation.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> AR Field Assistant</h3>
+                    <p>Point phone at crops to get overlay information about health, growth stages, and recommended actions.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> AI Learning Engine</h3>
+                    <p>Adapts to individual farmer's land conditions, crop preferences, and learning pace for personalized guidance.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="slide">
+            <h2 class="slide-title">🇳🇵 Perfect for Nepal</h2>
+            <div class="roadmap">
+                <div class="roadmap-item">
+                    <h3> नेपाली भाषा Support</h3>
+                    <p>Complete UI in Nepali script, voice commands, local dialects (Maithili, Newari, Tharu), and audio guidance for non-literate farmers.</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3> Connectivity-Aware</h3>
+                    <p>Designed for intermittent internet. Core features work offline with smart syncing capabilities.</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3> Community-Driven</h3>
+                    <p>Leverages Nepal's strong social fabric and cooperative culture for knowledge sharing.</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3> Cost-Effective</h3>
+                    <p>Uses existing smartphone infrastructure. Freemium model with premium features for advanced users.</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3> Geographically Diverse</h3>
+                    <p>Covers all agro-climatic zones from Terai plains to mountain valleys with location-specific guidance.</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3> Government Aligned</h3>
+                    <p>Supports Nepal's Digital Nepal Framework and agricultural modernization initiatives.</p>
+                </div>
+            </div>
+        </div>
+
+<!--         
+        <div class="slide">
+            <h2 class="slide-title">⚙️ Technology Stack</h2>
+            <div class="content-text">
+                <p>Built with modern, scalable technologies optimized for Nepal's infrastructure:</p>
+            </div>
+            <div class="tech-stack">
+                <div class="tech-item">React Native</div>
+                <div class="tech-item">TensorFlow Lite</div>
+                <div class="tech-item">Node.js</div>
+                <div class="tech-item">MongoDB</div>
+                <div class="tech-item">Firebase</div>
+                <div class="tech-item">OpenWeather API</div>
+                 <div class="tech-item">AWS/GCP</div>
+                <div class="tech-item">WebRTC</div>
+                <div class="tech-item">Progressive Web App</div>
+            </div>
+             -->
+            <div class="highlight">
+                <p><strong> Key Technical Features:</strong> Offline-first architecture, lightweight AI models, voice recognition in Nepali, SMS fallback system, and integration with existing agricultural databases.</p>
+            </div>
+        </div>
+
+
+        <div class="slide cta-section">
+            <h2 class="slide-title"> Ready to Transform Agriculture?</h2>
+            <p class="content-text">Join us in revolutionizing Nepal's agricultural sector through technology and community-driven learning.</p>
+            <button class="cta-button">Let's Build Krishi Guru Together!</button>
+            <p style="margin-top: 20px; font-size: 1.1em;">
+                <strong>Impact Goal:</strong> Reach 100,000 farmers in first year, increase average yield by 25%, and create a thriving agricultural knowledge ecosystem.
+            </p>
+        </div>
+
+        <div class="slide">
+            <h2 class="slide-title"> Reaching Rural & Urban Farmers</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3> Rural Outreach</h3>
+                    <p>Partner with agricultural cooperatives, village development committees, and local leaders. Use SMS campaigns and radio announcements in local languages.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Urban/Peri-Urban Farmers</h3>
+                    <p>Social media campaigns, urban farming groups, and partnerships with agricultural supply stores and nurseries.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Community Champions</h3>
+                    <p>Train progressive farmers as local ambassadors who demonstrate the platform's benefits to their communities.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Government Partnership</h3>
+                    <p>Collaborate with Ministry of Agriculture, DADO offices, and extension services for official endorsement and distribution.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Digital Literacy Programs</h3>
+                    <p>Conduct smartphone training sessions in rural areas, partnering with telecom companies for device accessibility.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Field Demonstrations</h3>
+                    <p>Organize "Krishi Mela" events showcasing AI diagnosis, connecting farmers with technology through hands-on experience.</p>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>Outreach Strategy:</strong> 40% rural (cooperative networks), 35% peri-urban (supply chains), 25% urban (digital channels). Focus on high-smartphone penetration areas first, then expand to feature phone compatible versions.</p>
+            </div>
+        </div>
+
+        
+        <div class="slide">
+            <h2 class="slide-title">नेपाली भाषा Implementation</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3> Complete Nepali UI</h3>
+                    <p>All menus, buttons, and content in Devanagari script with proper typography and culturally appropriate design elements.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Voice Recognition</h3>
+                    <p>Speech-to-text in Nepali for farmers with low literacy. Ask questions about crops verbally and get audio responses.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Regional Dialects</h3>
+                    <p>Support for Maithili, Newari, Tharu, Tamang, and other regional languages with location-based automatic detection.</p>
+                </div>
+                <div class="feature-card">
+                    <h3> Audio Content</h3>
+                    <p>All learning materials available as audio lessons, perfect for farmers working in fields or during commutes.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Visual Learning</h3>
+                    <p>Image-based tutorials and infographics for complex agricultural concepts, reducing dependence on text.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>SMS Integration</h3>
+                    <p>Critical alerts and tips via SMS in Nepali for farmers with basic phones, ensuring no one is left behind.</p>
+                </div>
+            </div>
+            
+            <div class="innovation-box">
+                <h3> Language Innovation: "Krishi Sahayak"</h3>
+                <p>AI-powered voice assistant that understands rural Nepali expressions and agricultural terminology, providing personalized guidance in farmer's preferred dialect and communication style.</p>
+            </div>
+                <p></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+            
+            slides.forEach(slide => {
+                observer.observe(slide);
+            });
+            
+            
+            document.querySelector('.cta-button').addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
